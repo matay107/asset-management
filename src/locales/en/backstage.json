@@ -1,0 +1,392 @@
+{
+  "admin_user": {
+    "log": {
+      "log_table_header": "Logs last 30 days",
+      "main": "User Log"
+    },
+    "main": "User",
+    "management": "User Management"
+  },
+  "component": {
+    "data_grid": {
+      "add_filter": "Add Filter",
+      "add_sorting": "Add Sorting",
+      "all": "All",
+      "and": "AND",
+      "asc": "Ascending",
+      "column": "Column",
+      "column_selector": "Column Selector",
+      "condition": "Condition",
+      "desc": "Descending",
+      "download": "Download",
+      "filter": "Filter",
+      "filter_from": "Filter from {{totalCount}} record(s)",
+      "no_data": "No records to display",
+      "or": "OR",
+      "reload": "Reload",
+      "save_reorder": "Save Re-Order",
+      "sort": "Sort",
+      "value": "Value"
+    },
+    "editor": {
+      "linkDialog": {
+        "_blank": "_blank",
+        "_parent": "_parent",
+        "_self": "_self",
+        "_top": "_top",
+        "href": "href",
+        "target": "target",
+        "title": "Insert Link"
+      },
+      "menu": {
+        "blockquote": "blockquote",
+        "bold": "bold",
+        "bullet_list": "bullet list",
+        "fill_color": "Fill Color",
+        "font_size": "Font Size",
+        "highlight": "highlight",
+        "horizontal_rule": "horizontal_rule",
+        "image": "Image",
+        "indent_decrease": "Indent Decrease",
+        "indent_increase": "Indent Increase",
+        "insert_page_break": "insert Page Break",
+        "italic": "italic",
+        "link": "Link",
+        "ordered_list": "ordered list",
+        "paragraph": "paragraph",
+        "redo": "redo",
+        "strike": "strike",
+        "subscript": "subscript",
+        "superscript": "superscript",
+        "text_align": {
+          "center": "text align center",
+          "justify": "text align justify",
+          "left": "text align left",
+          "right": "text align right"
+        },
+        "text_color": "Text Color",
+        "underline": "underline",
+        "undo": "undo",
+        "unlink": "Unlink",
+        "video": "Video",
+        "view_source": "View Source"
+      }
+    },
+    "file_manager": {
+      "birthtime": "Created",
+      "cancel": "Cancel",
+      "compress": "Compress",
+      "copy": "Copy",
+      "create_folder": "Create Folder",
+      "ctime": "Updated",
+      "cut": "Cut",
+      "download": "Download",
+      "duplicate_folder": "Duplicate Folder",
+      "ext": "ext",
+      "file_not_exist": "File not exist",
+      "folder_name": "Folder",
+      "grid_view": "Grid View",
+      "home": "Home",
+      "imageProp": "Dimension",
+      "image_manipulate": "Image Manipulate",
+      "list_view": "List View",
+      "name": "filename",
+      "no_file_selected": "No file selected",
+      "paste": "Paste",
+      "preview": "Preview",
+      "refresh": "Refresh",
+      "rename": "Rename",
+      "size": "size",
+      "upload": "Upload",
+      "zip_done": "Done compress files. Please click download to start download. ",
+      "zip_in_progress": "Zip in progress"
+    },
+    "idle": {
+      "description": "Auto logout in 30 seconds. If you move mouse or press keyboard will let you stay.",
+      "title": "You has been idle"
+    },
+    "image_editor": {
+      "file_name": "Filename",
+      "save": "Save",
+      "save_as": "Save As"
+    },
+    "image_picker": {
+      "browse": "Browse"
+    },
+    "input": {
+      "total_count": "Total Count : {{count}}"
+    },
+    "login": {
+      "social_login": "or login with"
+    },
+    "uploader": {
+      "drop_file": "Drag 'n' drop some files here, or click to select files",
+      "drop_now": "Drop files in this area",
+      "wrong_file_type": "Wrong file type"
+    }
+  },
+  "configuration": {
+    "language": "Language",
+    "main": "Configuration",
+    "setting": {
+      "cloudinary": {
+        "api_key": "API Key",
+        "api_secret": "API Secret",
+        "cloud_name": "Cloud Name",
+        "main": "Cloudinary",
+        "upload_preset": "Upload Preset"
+      },
+      "email": {
+        "main": "Email",
+        "no_reply_email": "No reply email",
+        "no_reply_email_name": "No reply email name",
+        "smtp_host": "SMTP Host",
+        "smtp_password": "SMTP Password",
+        "smtp_port": "SMTP Port",
+        "smtp_user": "SMTP Username"
+      },
+      "general": {
+        "domain_expire": "Domain Expire",
+        "gtm_id": "GTM ID",
+        "ip_white_list": "IP Whitelist",
+        "main": "General",
+        "maintenance_mode": "Maintenance Mode",
+        "password_expire": "Password Expire",
+        "recaptcha_secret_key": "Recaptcha Secret Key",
+        "recaptcha_site_key": "Recaptcha Site Key",
+        "revalidate": "Revalidate Content in seconds"
+      },
+      "main": "Setting",
+      "social": {
+        "facebook_app_id": "Facebook App ID",
+        "facebook_app_secret": "Facebook App Secret",
+        "google_api_key": "Google Api Key",
+        "google_client_id": "Google Client ID",
+        "google_client_secret": "Google Client Secret",
+        "main": "Social"
+      }
+    },
+    "sync": "Sync",
+    "translate": {
+      "common": "Common",
+      "main": "Translate",
+      "product": "Product"
+    }
+  },
+  "dashboard": {
+    "domain_expire": "Domain Expired",
+    "domain_expire_error": "Cannot get domain expiry",
+    "main": "Dashboard",
+    "password_expire": "Password Expired"
+  },
+  "product": {
+    "category": "Product Category",
+    "main": "Product",
+    "list": "Product List",
+    "gallery": "Product Gallery",
+    "detail": "Product Detail"
+  },
+  "demo_web_content": {
+    "category": "Demo Category",
+    "main": "Demo Web Content"
+  },
+  "error_message": {
+    "bad_request": "Bad Request",
+    "connection": "Connection Error. Please try again later",
+    "default": "An error occur. Please contact web administrator",
+    "email_not_valid": "Email is not valid",
+    "password": "Password not meet requirement",
+    "password_mismatch": "Password Mismatch",
+    "required": "This Field is required",
+    "too_long": "Too Long",
+    "too_short": "Too Short",
+    "wrong_password": "Wrong Password"
+  },
+  "global": {
+    "action": "Action",
+    "action_date": "Action Date",
+    "add_new": "Add New",
+    "category": "Category",
+    "close": "Close",
+    "content": "Content",
+    "day": "Day(s)",
+    "debug": "Debug",
+    "delete": "Delete",
+    "delete_alert": "Are you sure?",
+    "delete_alert_description": "This record will be deleted permanently",
+    "delete_success": "Data has been deleted successfully",
+    "description": "Description",
+    "disable": "Disable",
+    "edit": "Edit",
+    "enable": "Enable",
+    "end_date": "End Date",
+    "export": "Export",
+    "friendly_url": "Friendly url",
+    "import": "Import",
+    "ip": "IP",
+    "none": "None",
+    "og_desc": "OG Description (Recommend < 200 characters)",
+    "og_image": "OG Image",
+    "og_title": "OG Title (Recommend 55–95 characters)",
+    "page_desc": "Page Description (Recommend 50–160 characters)",
+    "page_keyword": "Page Keyword",
+    "page_title": "Page Title (Recommend 50–60 characters)",
+    "preview": "Preview",
+    "publish": "Publish",
+    "publish_alert": "Are you sure?",
+    "publish_alert_description": "This record will be publish to live server",
+    "publish_all": "Publish All",
+    "publish_option": "Publish Option",
+    "publish_success": "Data has been published successfully",
+    "recommend_size": "Recommend Size : {{width}}px x {{height}}px",
+    "remove_diff": "Remove Diff",
+    "reset": "Reset",
+    "restore": "Restore",
+    "restore_alert": "Are you sure?",
+    "restore_alert_description": "This record will be restored",
+    "save": "Save",
+    "save_success": "Data has been saved successfully",
+    "show": "Show Detail",
+    "show_all": "Show All",
+    "show_diff": "Show Diff",
+    "show_not_publish": "Show not published",
+    "start_date": "Start Date",
+    "submit": "Submit",
+    "success": "Success",
+    "type": "Type",
+    "yes": "Yes"
+  },
+  "language": {
+    "en": "English",
+    "th": "Thai"
+  },
+  "login": {
+    "account_lock": "Your account has been locked",
+    "cancel_login": "User Cancel Login",
+    "forgot": {
+      "submitted": "You will get email if you have registered"
+    },
+    "forgot_password": "Forgot password?",
+    "login_error": "Wrong username or password",
+    "login_expired": "Login Expired",
+    "login_lock": "Too Many attempt please try again in {{duration}} minutes",
+    "login_success": "Login Success",
+    "return_to_sign_in": "Return to Sign in",
+    "sign_in": "Sign In",
+    "use_dark_theme": "Dark Theme?"
+  },
+  "profile": {
+    "change_password": "Change Password",
+    "detail": "Profile Detail",
+    "email": "Email",
+    "logout": "Log Out",
+    "main": "Profile",
+    "name": "Name",
+    "old_password": "Old Password",
+    "password": "Password",
+    "password_confirmation": "Confirm Password",
+    "role": "Role",
+    "super_admin": "Super Administrator"
+  },
+  "reset_password": {
+    "duplicate_with_old_password": "Duplicate with old password",
+    "reset_password_head": "Reset Password",
+    "reset_password_success": "Success",
+    "token_mismatch": "Token Mismatch or Expired",
+    "wrong_old_password": "Wrong Old password",
+    "wrong_password": "Wrong password"
+  },
+  "seo": {
+    "ogDescription": {
+      "below": "Below 55 Characters",
+      "main": "OG Description",
+      "missing": "Missing",
+      "over": "Over 200 Characters"
+    },
+    "ogImage": {
+      "main": "OG Image",
+      "missing": "Missing"
+    },
+    "ogTitle": {
+      "below": "Below 55 Characters",
+      "main": "OG Title",
+      "missing": "Missing",
+      "over": "Over 95 Characters"
+    },
+    "pageDescription": {
+      "below": "Below 70 Characters",
+      "duplicate": "Duplicate",
+      "main": "Page Description",
+      "missing": "Missing",
+      "over": "Over 155 Characters"
+    },
+    "pageKeyword": {
+      "duplicate": "Duplicate",
+      "main": "Page Keyword",
+      "missing": "Missing"
+    },
+    "pageTitle": {
+      "below": "Below 30 Characters",
+      "duplicate": "Duplicate",
+      "main": "Page Title",
+      "missing": "Missing",
+      "over": "Over 60 Characters"
+    }
+  },
+  "static": {
+    "content": {
+      "about": "About Us",
+      "contact": "Contact Us",
+      "error": "Error",
+      "main": "Static Page",
+      "opts_out": "Opts Out",
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Condition"
+    },
+    "email": {
+      "forgot": "Forgot password",
+      "main": "Email Template"
+    },
+    "field": {
+      "action_link": "Action Link",
+      "category": "Category",
+      "content": "Content",
+      "friendly_url": "Friendly Url",
+      "pic": "Pic",
+      "pic_mobile": "Mobile Pic",
+      "title": "Title",
+      "video_link": "Video"
+    },
+    "file_manager": "File Manager",
+    "main": "Static Content",
+    "meta": {
+      "index": "Index",
+      "main": "Meta Page",
+      "news_list": "News List",
+      "tower_list": "Tower List"
+    },
+    "type": {
+      "detail": "Detail",
+      "gallery": "Gallery",
+      "publish_option": "Publish Option",
+      "revision": "Revision",
+      "seo": "SEO"
+    }
+  },
+  "system_checking": {
+    "apiConnection": "API Connection",
+    "checklist": "Check List",
+    "dbLive": "DB Live",
+    "dbStaging": "DB Staging",
+    "main": "System Checking",
+    "nodeVersion": "Node Version",
+    "publicFolder": "Public Folder",
+    "resourceFolder": "Resource Folder",
+    "success": "success",
+    "tempFolder": "Temp Folder"
+  },
+  "testing": {
+    "email": "Test Send Email",
+    "main": "Testing"
+  }
+}

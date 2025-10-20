@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/live/prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DB_URL_LIVE")
+}
+
+model Gallery {
+    id                  Int                 @id @default(autoincrement())
+    refId               Int?                @map("ref_id")
+    typeId              String?             @db.VarChar(255) @map("type_id")
+    pic                 String?             @unique @db.VarChar(255)
+    url                 String?             @db.Text
+    alt                 Json?
+    enable              Boolean             @default(true)
+    home                Boolean             @default(false)
+    markDelete          Boolean             @default(false) @map("mark_delete")
+    publish             Boolean             @default(false)
+    sOrder              Int?                @map("s_order")
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+    webContent          WebContent?         @relation(fields: [refId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+    @@index([refId])
+    @@map("gallery")
+}
+
+
+model Setting {
+    id                  String              @id @db.VarChar(255)
+    value               String?             @db.VarChar(255)
+    publish             Boolean             @default(false)
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@map("setting")
+}
+
+model Translate {
+    id                  Int                 @id @default(autoincrement())
+    group               String?             @db.VarChar(255)
+    key                 String?             @db.VarChar(255)
+    text                Json?
+    publish             Boolean             @default(false)
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@unique([group, key])
+    @@map("translate")
+}
+
+model WebContent {
+    id                  Int                 @id @default(autoincrement())
+    typeId              String?             @db.VarChar(255) @map("type_id")
+    catId               Int?                @map("cat_id")
+    pic                 String?             @db.VarChar(255)
+    picMobile           String?             @db.VarChar(255) @map("pic_mobile")
+    videoLink           String?             @db.VarChar(255) @map("video_link")
+    friendlyUrl         String?             @db.VarChar(255) @map("friendly_url")
+    ogImage             String?             @db.VarChar(255) @map("og_image")
+    startDate           DateTime?           @db.DateTime(0) @map("start_date")
+    endDate             DateTime?           @db.DateTime(0) @map("end_date")
+    actionDate          DateTime?           @db.DateTime(0) @map("action_date")
+    actionLink          String?             @db.VarChar(255) @map("action_link")
+    enable              Boolean             @default(false)
+    home                Boolean             @default(false)
+    markDelete          Boolean             @default(false) @map("mark_delete")
+    publish             Boolean             @default(false)
+    sOrder              Int?                @map("s_order")
+    parentId            Int?                @map("parent_id")
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+    gallery             Gallery[]
+    locales             Json?
+
+    @@map("web_content")
+}
+
+model Contact{
+    id                  Int                 @id @default(autoincrement())
+    name                String?             @db.VarChar(255)
+    tel                 String?             @db.VarChar(255)
+    email               String?             @db.VarChar(255)
+    interestTower       String?             @db.VarChar(255) @map("interest_tower")
+    message             String?             @db.Text
+    consent             Int                 @default(1) @db.TinyInt
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@map("contact")
+}

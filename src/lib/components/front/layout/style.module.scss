@@ -1,0 +1,35 @@
+.ribbon {
+    width: 160px;
+    height: 160px;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 500;
+    cursor: pointer;
+
+    &:before {
+        font-family: Prompt;
+        font-size: 13px;
+        font-weight: 700;
+        position: absolute;
+        display: block;
+        width: 250px;
+        padding: 15px 0;
+        background: #0f8bef;
+        background: linear-gradient(90deg, #0f8bef 0%, #0f8bef 40%, #024378 100%);
+        box-shadow: 0 0 10px 10px rgba(0, 0, 0, .1);
+        text-shadow: 0 1px 1px rgba(0, 0, 0, .2);
+        color: #fff;
+        text-transform: uppercase;
+        text-align: center;
+        left: -15px;
+        top: 30px;
+        transform: rotate(45deg);
+        content: 'Preview Mode';
+    }
+
+    &:hover:before {
+        content: 'Live Mode';
+    }
+}

@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DB_URL")
+}
+
+model AdminLog {
+    id                  Int                 @id @default(autoincrement())
+    action              String?             @db.VarChar(255)
+    description         String?             @db.VarChar(255)
+    user                String?             @db.VarChar(255)
+    ip                  String?             @db.VarChar(255)
+    adminUserId         Int?                @map("admin_user_id")
+    data                Json?
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@map("admin_log")
+}
+
+model AdminUser {
+    id                  Int                 @id @default(autoincrement())
+    name                String?             @db.VarChar(255)
+    email               String              @unique @db.VarChar(255)
+    password            String?             @db.Text
+    role                Json?
+    locale              String?             @db.VarChar(255)
+    enable              Boolean?            @default(true)
+    passwordExpire      DateTime?           @db.DateTime(0) @map("password_expire")
+    token               String?             @db.VarChar(255)
+    tokenExpire         DateTime?           @db.DateTime(0) @map("token_expire")
+    accessToken         String?             @db.Text @map("access_token")
+    imageUrl            String?             @db.VarChar(255) @map("image_url")
+    previousPwd         String?             @db.Text @map("previous_pwd")
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@map("admin_user")
+}
+
+model Gallery {
+    id                  Int                 @id @default(autoincrement())
+    refId               Int?                @map("ref_id")
+    typeId              String?             @db.VarChar(255) @map("type_id")
+    pic                 String?             @unique @db.VarChar(255)
+    url                 String?             @db.Text
+    alt                 Json?
+    enable              Boolean?            @default(true)
+    home                Boolean?            @default(false) @db.TinyInt
+    markDelete          Boolean?            @default(false) @db.TinyInt @map("mark_delete")
+    publish             Boolean?            @default(false) @db.TinyInt
+    sOrder              Int?                @map("s_order")
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+    webContent          WebContent?         @relation(fields: [refId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+    @@index([refId])
+    @@map("gallery")
+}
+
+model RevisionLog{
+    id                  Int                 @id @default(autoincrement())
+    model               String?             @db.VarChar(255)
+    refId               String?             @db.VarChar(255)
+    data                Json?
+    adminUser           String?             @db.VarChar(255) @map("admin_user")
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@map("revision_log")
+}
+
+model Setting {
+    id                  String              @id @db.VarChar(255)
+    value               String?             @db.VarChar(255)
+    publish             Boolean?            @default(false) @db.TinyInt
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@map("setting")
+}
+
+model Translate {
+    id                  Int                 @id @default(autoincrement())
+    group               String?             @db.VarChar(255)
+    key                 String?             @db.VarChar(255)
+    text                Json?
+    publish             Boolean?            @default(false) @db.TinyInt
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+
+    @@unique([group, key])
+    @@map("translate")
+}
+
+model WebContent {
+    id                  Int                 @id @default(autoincrement())
+    typeId              String?             @db.VarChar(255) @map("type_id")
+    catId               Int?                @map("cat_id")
+    pic                 String?             @db.VarChar(255)
+    picMobile           String?             @db.VarChar(255) @map("pic_mobile")
+    videoLink           String?             @db.VarChar(255) @map("video_link")
+    friendlyUrl         String?             @db.VarChar(255) @map("friendly_url")
+    ogImage             String?             @db.VarChar(255) @map("og_image")
+    startDate           DateTime?           @db.DateTime(0) @map("start_date")
+    endDate             DateTime?           @db.DateTime(0) @map("end_date")
+    actionDate          DateTime?           @db.DateTime(0) @map("action_date")
+    actionLink          String?             @db.VarChar(255) @map("action_link")
+    enable              Boolean?            @default(true) @db.TinyInt
+    home                Boolean?            @default(false) @db.TinyInt
+    markDelete          Boolean?            @default(false) @db.TinyInt @map("mark_delete")
+    publish             Boolean?            @default(false) @db.TinyInt
+    sOrder              Int?                @map("s_order")
+    parentId            Int?                @map("parent_id")
+    createdAt           DateTime            @default(now()) @db.Timestamp(6) @map("created_at")
+    updatedAt           DateTime            @updatedAt @map("updated_at")
+    gallery             Gallery[]
+    locales             Json?
+
+    @@map("web_content")
+}

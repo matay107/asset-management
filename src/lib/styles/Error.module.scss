@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,200;1,100&display=swap');
+
+.main {
+    background: url('https://source.unsplash.com/1600x900/?error') no-repeat;
+    background-size: cover;
+    text-align: center;
+
+    section {
+        height: 100vh;
+        backdrop-filter: blur(10px) grayscale(0.8) brightness(0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        font-family: 'Prompt', sans-serif;
+    }
+
+    h1 {
+        font-size: 10vw;
+        padding: 20px;
+        font-weight: 100;
+        line-height: 1rem;
+    }
+
+    h2 {
+        text-align: right;
+        font-size: 3vw;
+        padding: 20px;
+        font-weight: 100;
+    }
+}
+
+.h3 {
+    font-family: "signerica";
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    color: #FFFFFF;
+    font-size: 4rem;
+    font-weight: 100;
+}

@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DB_URL")
+}
+
+model AdminLog {
+  id          Int      @id @default(autoincrement())
+  action      String?  @db.VarChar(255)
+  description String?  @db.VarChar(255)
+  user        String?  @db.VarChar(255)
+  ip          String?  @db.VarChar(255)
+  adminUserId Int?     @map("admin_user_id")
+  data        Json?  
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("admin_log")
+}
+
+model AdminUser {
+  id             Int       @id @default(autoincrement())
+  name           String?   @db.VarChar(255)
+  email          String    @unique @db.VarChar(255)
+  password       String?   @db.Text
+  role           String?   @db.LongText
+  locale         String?   @db.VarChar(255)
+  enable         Boolean?  @default(true)
+  passwordExpire DateTime? @map("password_expire") @db.DateTime(0)
+  token          String?   @db.VarChar(255)
+  tokenExpire    DateTime? @map("token_expire") @db.DateTime(0)
+  accessToken    String?   @map("access_token") @db.Text
+  imageUrl       String?   @map("image_url") @db.VarChar(255)
+  previousPwd    String?   @map("previous_pwd") @db.Text
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@map("admin_user")
+}
+
+model Gallery {
+  id         Int         @id @default(autoincrement())
+  refId      Int?        @map("ref_id")
+  typeId     String?     @map("type_id") @db.VarChar(255)
+  pic        String?     @unique @db.VarChar(255)
+  url        String?     @db.Text
+  alt        String?     @db.LongText
+  enable     Boolean?    @default(true)
+  home       Boolean?    @default(false)
+  markDelete Boolean?    @default(false) @map("mark_delete")
+  publish    Boolean?    @default(false)
+  sOrder     Int?        @map("s_order")
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt  DateTime    @updatedAt @map("updated_at")
+  webContent WebContent? @relation(fields: [refId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([refId])
+  @@map("gallery")
+}
+
+model RevisionLog {
+  id        Int      @id @default(autoincrement())
+  model     String?  @db.VarChar(255)
+  refId     String?  @db.VarChar(255)
+  data      String?  @db.LongText
+  adminUser String?  @map("admin_user") @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("revision_log")
+}
+
+model Setting {
+  id        String   @id @db.VarChar(255)
+  value     String?  @db.VarChar(255)
+  publish   Boolean? @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("setting")
+}
+
+model Translate {
+  id        Int      @id @default(autoincrement())
+  group     String?  @db.VarChar(255)
+  key       String?  @db.VarChar(255)
+  text      String?  @db.LongText
+  publish   Boolean? @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([group, key])
+  @@map("translate")
+}
+
+model WebContent {
+  id          Int       @id @default(autoincrement())
+  typeId      String?   @map("type_id") @db.VarChar(255)
+  catId       Int?      @map("cat_id")
+  pic         String?   @db.VarChar(255)
+  picMobile   String?   @map("pic_mobile") @db.VarChar(255)
+  videoLink   String?   @map("video_link") @db.VarChar(255)
+  friendlyUrl String?   @map("friendly_url") @db.VarChar(255)
+  ogImage     String?   @map("og_image") @db.VarChar(255)
+  startDate   DateTime? @map("start_date") @db.DateTime(0)
+  endDate     DateTime? @map("end_date") @db.DateTime(0)
+  actionDate  DateTime? @map("action_date") @db.DateTime(0)
+  actionLink  String?   @map("action_link") @db.VarChar(255)
+  enable      Boolean?  @default(true)
+  home        Boolean?  @default(false)
+  markDelete  Boolean?  @default(false) @map("mark_delete")
+  publish     Boolean?  @default(false)
+  sOrder      Int?      @map("s_order")
+  parentId    Int?      @map("parent_id")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  locales     String?   @db.LongText
+  gallery     Gallery[]
+
+  @@map("web_content")
+}
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  name      String?  @db.VarChar(255)
+  price     Decimal? @db.Decimal(10, 2)
+  catId     Int?     @map("cat_id")
+  locales   String?  @db.LongText
+  publish   Boolean? @default(false)
+  enable    Boolean? @default(true)
+  sOrder    Int?     @map("s_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("product")
+}
+
+model ProductCat {
+  id        Int      @id @default(autoincrement())
+  locales   String?  @db.LongText
+  publish   Boolean? @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("product_cat")
+}

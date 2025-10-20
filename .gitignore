@@ -1,0 +1,16 @@
+.idea
+.vscode/
+node_modules/
+build/
+tmp/
+_tmp/
+temp/
+.next/
+public/asset
+uploads
+.env
+test.*
+.swc
+
+.env.local
+src/lib/prisma/generated
